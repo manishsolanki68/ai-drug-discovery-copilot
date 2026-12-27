@@ -8,7 +8,7 @@
 
 An end-to-end **Cheminformatics ML & Clinical Safety RAG** application that predicts aqueous solubility (**MoleculeNet ESOL**) and clinical toxicity (**MoleculeNet Tox21**) directly from SMILES strings, renders interactive 2D molecular structures with **Lipinski's Rule of Five** and **SHAP** explanations, and answers clinical safety questions with inline citations grounded in **openFDA Drug Labels**.
 
-> **Live Demo:** [Add your Streamlit Cloud URL here](https://share.streamlit.io/)  
+> **Live Demo:** [Open Live Streamlit App](https://ai-drug-discovery-copilot.streamlit.app/)
 > **Model Weights & FDA Safety Index:** [Hugging Face Hub — drug-discovery-safety-models](https://huggingface.co/manishsolanki68/drug-discovery-safety-models)
 
 ## Architecture
@@ -25,6 +25,13 @@ flowchart LR
     SH --> UI
     LLM --> UI
 ```
+## Model Performance (5-Fold CV)
+
+- **Tox21 Clinical Toxicity Classifier (XGBoost):** `0.7955` ROC-AUC
+- **ESOL Aqueous Solubility Regressor (XGBoost):** `0.633` RMSE (LogS)
+- **OpenFDA Clinical Safety RAG Corpus:** `554` verified drug-label safety chunks
+
+<img width="1357" height="571" alt="image" src="https://github.com/user-attachments/assets/445722b7-d9b1-4b11-b4b3-53ad5d7986e2" />
 
 ## Key Engineering Highlights
 
