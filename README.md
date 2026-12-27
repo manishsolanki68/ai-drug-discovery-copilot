@@ -31,6 +31,7 @@ flowchart LR
 - **ESOL Aqueous Solubility Regressor (XGBoost):** `0.633` RMSE (LogS)
 - **OpenFDA Clinical Safety RAG Corpus:** `554` verified drug-label safety chunks
 
+<img width="1358" height="466" alt="image" src="https://github.com/user-attachments/assets/69e6ce31-341a-4fbb-935f-731014f28512" />
 <img width="1357" height="571" alt="image" src="https://github.com/user-attachments/assets/445722b7-d9b1-4b11-b4b3-53ad5d7986e2" />
 <img width="1359" height="570" alt="image" src="https://github.com/user-attachments/assets/4ebb7969-b6d2-4f13-a41f-fcb54d754421" />
 <img width="1355" height="567" alt="image" src="https://github.com/user-attachments/assets/c1512483-958a-4262-92b6-f4004d2a7af8" />
