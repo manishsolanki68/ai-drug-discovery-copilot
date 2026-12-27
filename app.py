@@ -65,25 +65,13 @@ def render_toxicity_gauge(prob_pct: float) -> go.Figure:
 
 
 with st.sidebar:
-    st.header("Configuration")
-    provider = st.selectbox("LLM Provider", ["gemini", "groq"], index=0)
-    default_model = "gemini-3.5-flash-lite" if provider == "gemini" else "llama-3.3-70b-versatile"
-    model_name = st.text_input("Model Name", value=default_model)
+   provider = "gemini"
+   model_name = "gemini-3.5-flash-lite"
+   api_key = get_secret("GOOGLE_API_KEY")
+   hf_repo = get_secret("HF_REPO_ID", "manishsolanki68/drug-discovery-safety-models")
 
-    secret_key_name = "GOOGLE_API_KEY" if provider == "gemini" else "GROQ_API_KEY"
-    api_key = st.text_input(
-        f"{provider.title()} API Key",
-        value=get_secret(secret_key_name),
-        type="password",
-        help="Loaded automatically from Streamlit Secrets when deployed.",
-    )
-    hf_repo = st.text_input(
-        "Hugging Face Repo ID",
-        value=get_secret("HF_REPO_ID", "manishsolanki68/drug-discovery-safety-models"),
-    )
-
-    st.divider()
-    st.caption("Quick Sample Compounds")
+with st.sidebar:
+    st.header("Quick Sample Compounds")
     selected_drug = st.selectbox("Load known drug SMILES", list(SAMPLE_DRUGS.keys()), index=0)
     if st.button("Load Selected SMILES", use_container_width=True):
         st.session_state["active_smiles"] = SAMPLE_DRUGS[selected_drug]
@@ -91,8 +79,6 @@ with st.sidebar:
 
     st.divider()
     st.caption("Research & educational prototype only—not for clinical prescribing or medical decisions.")
-
-
 st.title("AI Drug Discovery & Clinical Safety Co-Pilot")
 st.caption("Cheminformatics ML (RDKit + XGBoost + SHAP) paired with Citation-Backed OpenFDA Safety RAG")
 
